@@ -3,8 +3,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.tamales</groupId>
-    <artifactId>customer-service</artifactId>
+    <groupId>com.sellers</groupId>
+    <artifactId>sellers-api</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>war</packaging>
 
@@ -14,7 +14,7 @@
     </properties>
 
     <dependencies>
-
+        <!-- Provided by GlassFish 8 (JAX-RS, JPA/EclipseLink, CDI, Bean Validation, JSON-B) -->
         <dependency>
             <groupId>jakarta.platform</groupId>
             <artifactId>jakarta.jakartaee-api</artifactId>
@@ -22,7 +22,7 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- Unit TESTING -->
+        <!-- Unit testing -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -32,12 +32,18 @@
     </dependencies>
 
     <build>
-        <finalName>customer-service</finalName>
+        <!-- WAR name = context root: http://localhost:8080/sellers-api -->
+        <finalName>sellers-api</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+
+    <persistence-unit name="sellersPU" transaction-type="JTA">
+        <!-- GlassFish JDBC resource -> pool SellersPool -> MySQL sellers_customers -->
+        <jta-data-source>jdbc/SellersDS</jta-data-source>
+
+        <class>com.sellers.customers.domain.Customer</class>
+        <class>com.sellers.customers.domain.Visit</class>
+        <class>com.sellers.customers.domain.PhoneNumber</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <!-- schema.sql owns the schema; JPA never creates or alters tables -->
+            <property name="jakarta.persistence.schema-generation.database.action" value="none"/>
+            <property name="eclipselink.ddl-generation" value="none"/>
+            <property name="eclipselink.logging.level" value="WARNING"/>
+        </properties>
+    </persistence-unit>
+</persistence>

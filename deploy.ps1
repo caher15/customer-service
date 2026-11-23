@@ -1,6 +1,6 @@
 $asadmin = "C:\glassfish\glassfish-8.0.4\glassfish8\bin\asadmin.bat"
-$war     = "target\customer-service.war"
-$appUrl  = "http://localhost:8080/customer-service/api/hello"
+$war     = "target\sellers-api.war"
+$appUrl  = "http://localhost:8080/sellers-api/api/v1/ping"
 
 if (-not (Test-Path $asadmin)) {
     Write-Host "asadmin not found at: $asadmin" -ForegroundColor Red
