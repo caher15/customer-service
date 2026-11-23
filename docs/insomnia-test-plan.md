@@ -1,6 +1,5 @@
-# Insomnia test plan
+# Insomnia test
 
-Demo script of main-spec.md §11. Import `openapi.yaml` into Insomnia, then set:
 
 | Setting | Value |
 |---|---|
@@ -8,8 +7,6 @@ Demo script of main-spec.md §11. Import `openapi.yaml` into Insomnia, then set:
 | Auth | Bearer Token → `sellers-demo-token` |
 | Body | JSON (`Content-Type: application/json`) |
 
-Run the rows in order on freshly seeded data. Rows 8 and 14 work together: row 8 creates a customer,
-and row 14 deletes it using the `id` that row 8 returned.
 
 | # | Request | Body | Expected |
 |---|---|---|---|
@@ -47,8 +44,3 @@ and row 14 deletes it using the `id` that row 8 returned.
 | `GET /customers/4/no-sale-streak` (inactive) | 200, `longestStreak: 2` |
 | `OPTIONS /customers` without auth (CORS preflight) | 200 |
 | `PATCH /customers/1` | 405 with the JSON error body |
-
-## Resetting the data
-
-Rows 8 and 14 leave an extra INACTIVE customer behind, so the `total` in row 2 grows by one on each
-run. To start clean, run `Schema.sql` again (it drops the database) and reload the seed data.
