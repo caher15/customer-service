@@ -1,0 +1,71 @@
+classDiagram
+    direction LR
+
+    class CustomerResource {
+        <<REST>>
+        +list() Response
+        +getById(id) Response
+        +create(body) Response
+        +update(id, body) Response
+        +delete(id) Response
+        +getNoSaleStreak(id) Response
+    }
+
+    class CustomerService {
+        +create(data) Customer
+        +update(id, data) Customer
+        +deactivate(id) void
+        +getNoSaleStreak(id) NoSaleStreak
+    }
+
+    class NoSaleStreakCalculator {
+        <<Greedy>>
+        +calculate(visits) NoSaleStreak
+    }
+
+    class Customer {
+        <<Entity>>
+        -Long id
+        -String name
+        -PhoneNumber phone
+        -Set~VisitDay~ visitDays
+        -CustomerStatus status
+        +deactivate() void
+    }
+
+    class Visit {
+        <<Entity>>
+        -Long id
+        -LocalDate visitDate
+        -VisitOutcome outcome
+        -BigDecimal amount
+    }
+
+    class PhoneNumber {
+        <<Value Object>>
+        -String value
+    }
+
+    class VisitDay {
+        <<enumeration>>
+        MON
+        TUE
+        WED
+        THU
+        FRI
+        SAT
+    }
+
+    class VisitOutcome {
+        <<enumeration>>
+        SALE
+        NO_SALE
+    }
+
+    CustomerResource --> CustomerService : uses
+    CustomerService --> Customer : manages
+    CustomerService --> NoSaleStreakCalculator : uses
+    Customer "1" --> "0..*" Visit : has
+    Customer *-- PhoneNumber
+    Customer *-- VisitDay
+    Visit --> VisitOutcome

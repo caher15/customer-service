@@ -1,0 +1,35 @@
+graph ER {
+    layout=neato; overlap=false; splines=true; sep="+12";
+    bgcolor=white; pad=0.4;
+    node [fontname="Helvetica", fontsize=13];
+    edge [color="#333333", fontname="Helvetica-Bold"];
+
+    // Entities (rectangles)
+    Customer [shape=box, style=filled, fillcolor="#dbe7ff", label="CUSTOMER", pos="0,0!", width=1.6, height=0.6, fontsize=15];
+    Visit    [shape=box, style=filled, fillcolor="#dbe7ff", label="VISIT", pos="7,0!", width=1.6, height=0.6, fontsize=15];
+
+    // Relationship (diamond)
+    Receives [shape=diamond, style=filled, fillcolor="#ffe2b8", label="RECEIVES", pos="3.5,0!", width=1.9, height=1.0];
+
+    // Customer attributes (ovals)
+    c_id     [shape=ellipse, label=<<U>id</U>>, pos="-2.6,1.9!"];
+    c_name   [shape=ellipse, label="name", pos="-0.9,2.6!"];
+    c_phone  [shape=ellipse, label="phone", pos="0.9,2.6!"];
+    c_status [shape=ellipse, label="status", pos="-2.9,0!"];
+    c_created[shape=ellipse, label="created_at", pos="-2.6,-1.9!"];
+    c_days   [shape=ellipse, peripheries=2, label="visit_day", pos="0,-2.5!"];
+
+    // Visit attributes (ovals)
+    v_id     [shape=ellipse, label=<<U>id</U>>, pos="9.6,1.9!"];
+    v_date   [shape=ellipse, label="visit_date", pos="7.9,2.6!"];
+    v_outcome[shape=ellipse, label="outcome", pos="9.9,0!"];
+    v_amount [shape=ellipse, label="amount", pos="8.6,-2.2!"];
+
+    Customer -- c_id; Customer -- c_name; Customer -- c_phone;
+    Customer -- c_status; Customer -- c_created; Customer -- c_days;
+    Visit -- v_id; Visit -- v_date; Visit -- v_outcome; Visit -- v_amount;
+
+    // Relationship with cardinality
+    Customer -- Receives [label="1", fontsize=15, fontcolor="#c0392b"];
+    Receives -- Visit    [label="N", fontsize=15, fontcolor="#c0392b"];
+}

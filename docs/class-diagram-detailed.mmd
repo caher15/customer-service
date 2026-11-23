@@ -1,0 +1,239 @@
+classDiagram
+    direction TB
+
+    %% ===== Presentation layer (REST) =====
+    class CustomerResource {
+        <<REST Resource>>
+        -CustomerService service
+        +list(status, limit, offset) Response
+        +getById(Long id) Response
+        +create(CustomerRequest body) Response
+        +update(Long id, CustomerRequest body) Response
+        +delete(Long id) Response
+        +getNoSaleStreak(Long id) Response
+    }
+
+    class AuthFilter {
+        <<Provider>>
+        -String apiToken
+        +filter(ContainerRequestContext ctx) void
+    }
+
+    class CustomerRequest {
+        <<DTO>>
+        +String name
+        +String businessType
+        +String businessTypeOther
+        +String phone
+        +String locationReference
+        +BigDecimal latitude
+        +BigDecimal longitude
+        +String route
+        +List~String~ visitDays
+    }
+
+    class CustomerResponse {
+        <<DTO>>
+        +Long id
+        +String name
+        +String businessType
+        +String phone
+        +String route
+        +String status
+        +List~String~ visitDays
+        +from(Customer c)$ CustomerResponse
+    }
+
+    class NoSaleStreakResponse {
+        <<DTO>>
+        +int longestStreak
+        +LocalDate from
+        +LocalDate to
+    }
+
+    class ErrorResponse {
+        <<DTO>>
+        +int status
+        +String error
+        +String message
+        +Instant timestamp
+    }
+
+    %% ===== Application layer =====
+    class CustomerService {
+        <<Service>>
+        -CustomerRepository customers
+        -VisitRepository visits
+        -NoSaleStreakCalculator streakCalculator
+        +list(status, limit, offset) List~Customer~
+        +getById(Long id) Customer
+        +create(CustomerRequest req) Customer
+        +update(Long id, CustomerRequest req) Customer
+        +deactivate(Long id) void
+        +getNoSaleStreak(Long id) NoSaleStreak
+    }
+
+    class NoSaleStreakCalculator {
+        <<Algorithm>>
+        +calculate(List~Visit~ visitsByDate) NoSaleStreak
+    }
+
+    %% ===== Domain layer =====
+    class BaseEntity {
+        <<abstract>>
+        #Long id
+        #Instant createdAt
+        #Instant updatedAt
+        +getId() Long
+    }
+
+    class Customer {
+        <<Entity>>
+        -String name
+        -BusinessType businessType
+        -String businessTypeOther
+        -PhoneNumber phone
+        -String locationReference
+        -BigDecimal latitude
+        -BigDecimal longitude
+        -String route
+        -CustomerStatus status
+        -Set~VisitDay~ visitDays
+        -List~Visit~ visits
+        +create(...)$ Customer
+        +updateDetails(...) void
+        +changeVisitDays(Set~VisitDay~ days) void
+        +deactivate() void
+        +isActive() boolean
+    }
+
+    class Visit {
+        <<Entity>>
+        -Customer customer
+        -LocalDate visitDate
+        -VisitOutcome outcome
+        -BigDecimal amount
+        +isSale() boolean
+    }
+
+    class PhoneNumber {
+        <<Value Object>>
+        -String value
+        +PhoneNumber(String raw)
+        +value() String
+        +equals(Object o) boolean
+        +hashCode() int
+    }
+
+    class NoSaleStreak {
+        <<Value Object>>
+        -int length
+        -LocalDate from
+        -LocalDate to
+    }
+
+    class VisitDay {
+        <<enumeration>>
+        MON
+        TUE
+        WED
+        THU
+        FRI
+        SAT
+    }
+
+    class BusinessType {
+        <<enumeration>>
+        GROCERY
+        CREAMERY
+        BUTCHER
+        HOME
+        OTHER
+    }
+
+    class CustomerStatus {
+        <<enumeration>>
+        ACTIVE
+        INACTIVE
+    }
+
+    class VisitOutcome {
+        <<enumeration>>
+        SALE
+        NO_SALE
+    }
+
+    %% ===== Infrastructure layer =====
+    class CustomerRepository {
+        <<JPA>>
+        -EntityManager em
+        +findAll(status, limit, offset) List~Customer~
+        +findById(Long id) Optional~Customer~
+        +existsByPhone(PhoneNumber phone) boolean
+        +save(Customer c) Customer
+    }
+
+    class VisitRepository {
+        <<JPA>>
+        -EntityManager em
+        +findByCustomerOrderByDate(Long customerId) List~Visit~
+    }
+
+    %% ===== Exceptions =====
+    class DomainException {
+        <<abstract>>
+        +httpStatus() int
+    }
+    class CustomerNotFoundException {
+        httpStatus 404
+    }
+    class InvalidCustomerDataException {
+        httpStatus 400
+    }
+    class InvalidPhoneNumberException {
+        httpStatus 400
+    }
+    class DuplicatePhoneException {
+        httpStatus 409
+    }
+    class CustomerAlreadyInactiveException {
+        httpStatus 409
+    }
+    class DomainExceptionMapper {
+        <<ExceptionMapper>>
+        +toResponse(DomainException e) Response
+    }
+    class GenericExceptionMapper {
+        <<ExceptionMapper>>
+        +toResponse(Throwable t) Response
+    }
+
+    %% ===== Relationships =====
+    BaseEntity <|-- Customer
+    BaseEntity <|-- Visit
+    Customer "1" --> "0..*" Visit : has
+    Customer *-- PhoneNumber
+    Customer *-- "1..6" VisitDay
+    Customer --> BusinessType
+    Customer --> CustomerStatus
+    Visit --> VisitOutcome
+
+    CustomerResource --> CustomerService
+    CustomerResource ..> CustomerRequest
+    CustomerResource ..> CustomerResponse
+    CustomerResource ..> NoSaleStreakResponse
+    CustomerService --> CustomerRepository
+    CustomerService --> VisitRepository
+    CustomerService --> NoSaleStreakCalculator
+    NoSaleStreakCalculator ..> NoSaleStreak : creates
+    CustomerRepository ..> Customer
+    VisitRepository ..> Visit
+
+    DomainException <|-- CustomerNotFoundException
+    DomainException <|-- InvalidCustomerDataException
+    InvalidCustomerDataException <|-- InvalidPhoneNumberException
+    DomainException <|-- DuplicatePhoneException
+    DomainException <|-- CustomerAlreadyInactiveException
+    DomainExceptionMapper ..> DomainException
+    DomainExceptionMapper ..> ErrorResponse
+    GenericExceptionMapper ..> ErrorResponse
