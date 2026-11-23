@@ -3,6 +3,7 @@ package com.sellers.customers.api;
 import com.sellers.customers.api.dto.CustomerPage;
 import com.sellers.customers.api.dto.CustomerRequest;
 import com.sellers.customers.api.dto.CustomerResponse;
+import com.sellers.customers.api.dto.NoSaleStreakResponse;
 import com.sellers.customers.application.CustomerService;
 import com.sellers.customers.domain.Customer;
 import com.sellers.customers.domain.CustomerStatus;
@@ -79,5 +80,13 @@ public class CustomerResource {
     public Response delete(@PathParam("id") String id) {
         service.deactivate(RequestParams.parseId(id));
         return Response.noContent().build();
+    }
+
+    /** Sub-resource: a metric computed from the customer's visits (System Software Engineer extra). */
+    @GET
+    @Path("/{id}/no-sale-streak")
+    public NoSaleStreakResponse getNoSaleStreak(@PathParam("id") String id) {
+        long customerId = RequestParams.parseId(id);
+        return NoSaleStreakResponse.from(customerId, service.getNoSaleStreak(customerId));
     }
 }
