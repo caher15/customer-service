@@ -8,7 +8,6 @@ public class DuplicatePhoneException extends DomainException {
         super("Phone " + phone.value() + " is already registered to customer " + ownerId);
     }
 
-    /** Used by the database safety net, when the owner is not known. */
     public DuplicatePhoneException(PhoneNumber phone) {
         super("Phone " + phone.value() + " is already registered");
     }

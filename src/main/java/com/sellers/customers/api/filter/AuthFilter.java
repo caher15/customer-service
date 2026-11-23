@@ -1,6 +1,9 @@
 package com.sellers.customers.api.filter;
 
+import java.util.logging.Logger;
+
 import com.sellers.customers.api.dto.ErrorResponse;
+
 import jakarta.annotation.Priority;
 import jakarta.ws.rs.Priorities;
 import jakarta.ws.rs.container.ContainerRequestContext;
@@ -8,13 +11,7 @@ import jakarta.ws.rs.container.ContainerRequestFilter;
 import jakarta.ws.rs.container.PreMatching;
 import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.ext.Provider;
-import java.util.logging.Logger;
 
-/**
- * Static Bearer token for this school project (in production this would be JWT / OAuth2).
- * PreMatching: runs before the path is matched, so a request without a token is 401
- * even if its id is invalid or its path does not exist.
- */
 @Provider
 @PreMatching
 @Priority(Priorities.AUTHENTICATION)

@@ -1,5 +1,9 @@
 package com.sellers.customers.domain;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.Objects;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -11,11 +15,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.Objects;
 
-/** A seller's visit to a customer. Read-only in this project (loaded by the seed script). */
+
 @Entity
 @Table(name = "visit")
 public class Visit {
@@ -38,8 +39,8 @@ public class Visit {
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal amount;
 
-    /** Required by JPA only. */
-    protected Visit() {
+    
+    protected Visit() {//Required by JPA only
     }
 
     public Visit(Customer customer, LocalDate visitDate, VisitOutcome outcome, BigDecimal amount) {

@@ -1,12 +1,12 @@
 package com.sellers.customers.api.dto;
 
-import jakarta.json.bind.annotation.JsonbPropertyOrder;
-import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.core.Response;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
-/** Single error format for every 4XX and 5XX response. */
+import jakarta.json.bind.annotation.JsonbPropertyOrder;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+
 @JsonbPropertyOrder({"status", "error", "message", "timestamp"})
 public class ErrorResponse {
 
@@ -23,7 +23,6 @@ public class ErrorResponse {
         this.message = message;
     }
 
-    /** Wraps this body in a JSON HTTP response with the same status. */
     public Response toResponse() {
         return Response.status(status).type(MediaType.APPLICATION_JSON_TYPE).entity(this).build();
     }

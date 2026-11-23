@@ -52,6 +52,7 @@ Dependencies point inward: `api → application → domain ← infrastructure`.
 **Algorithm (System Software Engineer role):** one pass over the visits sorted by date, with a
 current and a best counter (same pattern as Codeforces 702A). The counter grows on `NO_SALE` and resets
 on `SALE`. Time O(n), extra space O(1). Ties keep the earliest streak.
+Full problem statement with examples: [`docs/no-sale-streak-problem.md`](docs/no-sale-streak-problem.md).
 
 ## Running it locally
 

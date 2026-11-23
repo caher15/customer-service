@@ -1,11 +1,11 @@
 package com.sellers.customers.api.dto;
 
-import com.sellers.customers.domain.NoSaleStreak;
-import jakarta.json.bind.annotation.JsonbNillable;
-import jakarta.json.bind.annotation.JsonbPropertyOrder;
 import java.time.LocalDate;
 
-/** JsonbNillable: "from" and "to" are sent as null (not omitted) when there is no streak. */
+import com.sellers.customers.domain.NoSaleStreak;
+
+import jakarta.json.bind.annotation.JsonbNillable;
+import jakarta.json.bind.annotation.JsonbPropertyOrder;
 @JsonbNillable
 @JsonbPropertyOrder({"customerId", "longestStreak", "from", "to"})
 public record NoSaleStreakResponse(long customerId, int longestStreak, LocalDate from, LocalDate to) {

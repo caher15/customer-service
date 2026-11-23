@@ -3,10 +3,7 @@ package com.sellers.customers.api;
 import com.sellers.customers.domain.CustomerStatus;
 import com.sellers.customers.domain.exception.InvalidCustomerDataException;
 
-/**
- * Parses path and query parameters that arrive as String.
- * Why String: if JAX-RS converted "abc" to a Long itself, it would answer 404 instead of 400.
- */
+
 final class RequestParams {
 
     static final int DEFAULT_LIMIT = 20;
@@ -45,7 +42,6 @@ final class RequestParams {
         return (int) offset;
     }
 
-    /** No status means "all customers". */
     static CustomerStatus parseStatus(String raw) {
         if (raw == null) {
             return null;

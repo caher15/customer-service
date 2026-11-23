@@ -1,5 +1,10 @@
 package com.sellers.customers.application;
 
+import java.sql.SQLIntegrityConstraintViolationException;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+
 import com.sellers.customers.domain.Customer;
 import com.sellers.customers.domain.CustomerStatus;
 import com.sellers.customers.domain.NoSaleStreak;
@@ -10,16 +15,12 @@ import com.sellers.customers.domain.exception.CustomerNotFoundException;
 import com.sellers.customers.domain.exception.DuplicatePhoneException;
 import com.sellers.customers.infrastructure.CustomerRepository;
 import com.sellers.customers.infrastructure.VisitRepository;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.PersistenceException;
 import jakarta.transaction.Transactional;
-import java.sql.SQLIntegrityConstraintViolationException;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
 
-/** Use cases: load, call the domain, save. The business rules stay in the domain objects. */
 @ApplicationScoped
 public class CustomerService {
 
@@ -39,7 +40,6 @@ public class CustomerService {
         return customers.count(status);
     }
 
-    /** Any status: inactive customers can still be read. */
     public Customer getById(long id) {
         return customers.findById(id).orElseThrow(() -> new CustomerNotFoundException(id));
     }
@@ -58,7 +58,6 @@ public class CustomerService {
         return saveCatchingDuplicate(customer, phone);
     }
 
-    /** Soft delete: the row stays so its visits keep their history. */
     @Transactional
     public void deactivate(long id) {
         Customer customer = getActive(id);
@@ -66,13 +65,11 @@ public class CustomerService {
         customers.save(customer);
     }
 
-    /** Works for any status: an inactive customer still has its visit history. */
     public NoSaleStreak getNoSaleStreak(long id) {
-        getById(id); // 404 if the customer does not exist
+        getById(id); 
         return streakCalculator.calculate(visits.findByCustomerOrderByDate(id));
     }
 
-    /** PUT and DELETE only work on active customers; an inactive one is "not found". */
     private Customer getActive(long id) {
         Customer customer = getById(id);
         if (!customer.isActive()) {
@@ -81,7 +78,7 @@ public class CustomerService {
         return customer;
     }
 
-    /** A customer keeping its own phone is not a conflict. */
+    
     private void ensurePhoneIsFree(PhoneNumber phone, Long currentCustomerId) {
         Optional<Long> ownerId = customers.findIdByPhone(phone);
         if (ownerId.isPresent() && !ownerId.get().equals(currentCustomerId)) {
@@ -89,12 +86,12 @@ public class CustomerService {
         }
     }
 
-    /** Safety net: if two requests race for the same phone, the DB UNIQUE constraint answers 409, not 500. */
+   
     private Customer saveCatchingDuplicate(Customer customer, PhoneNumber phone) {
         try {
             return customers.save(customer);
         } catch (PersistenceException e) {
-            if (isConstraintViolation(e)) {
+            if (isConstraintViolation(e)) { //409
                 throw new DuplicatePhoneException(phone);
             }
             throw e;

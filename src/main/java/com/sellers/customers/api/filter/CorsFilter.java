@@ -6,7 +6,6 @@ import jakarta.ws.rs.container.ContainerResponseFilter;
 import jakarta.ws.rs.core.MultivaluedMap;
 import jakarta.ws.rs.ext.Provider;
 
-/** Lets Swagger Editor (running in the browser) call the API on localhost. */
 @Provider
 public class CorsFilter implements ContainerResponseFilter {
 

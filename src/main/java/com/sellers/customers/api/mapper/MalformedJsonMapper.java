@@ -1,12 +1,13 @@
 package com.sellers.customers.api.mapper;
 
 import com.sellers.customers.api.dto.ErrorResponse;
+
 import jakarta.ws.rs.ProcessingException;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
 import jakarta.ws.rs.ext.Provider;
 
-/** Broken JSON or a wrong field type fails while reading the body: that is the client's fault, 400. */
+
 @Provider
 public class MalformedJsonMapper implements ExceptionMapper<ProcessingException> {
 

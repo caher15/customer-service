@@ -2,7 +2,6 @@ package com.sellers.customers.api.dto;
 
 import java.util.List;
 
-/** ErrorResponse plus one entry per invalid field (mirrors allOf in openapi.yaml). */
 public class ValidationErrorResponse extends ErrorResponse {
 
     public record Violation(String field, String message) {

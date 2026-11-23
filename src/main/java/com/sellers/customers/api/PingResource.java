@@ -5,7 +5,8 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-/** Health check used to verify a deployment. Not part of the public contract. */
+/* Test  */
+/** Check the corect deployment*/
 @Path("/ping")
 public class PingResource {
 

@@ -1,15 +1,14 @@
 package com.sellers.customers.domain;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
-/** The six cases of main-spec.md §8.4. */
 class NoSaleStreakCalculatorTest {
 
     private static final LocalDate FIRST_DAY = LocalDate.of(2026, 11, 2);

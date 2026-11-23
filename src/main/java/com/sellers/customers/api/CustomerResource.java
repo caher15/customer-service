@@ -1,5 +1,8 @@
 package com.sellers.customers.api;
 
+import java.net.URI;
+import java.util.List;
+
 import com.sellers.customers.api.dto.CustomerPage;
 import com.sellers.customers.api.dto.CustomerRequest;
 import com.sellers.customers.api.dto.CustomerResponse;
@@ -8,6 +11,7 @@ import com.sellers.customers.application.CustomerService;
 import com.sellers.customers.domain.Customer;
 import com.sellers.customers.domain.CustomerStatus;
 import com.sellers.customers.domain.PhoneNumber;
+
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
@@ -25,10 +29,8 @@ import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.UriInfo;
-import java.net.URI;
-import java.util.List;
 
-/** REST layer only: translates HTTP to objects and back. No business rules here. */
+
 @Path("/customers")
 @RequestScoped
 @Produces(MediaType.APPLICATION_JSON)
@@ -82,7 +84,6 @@ public class CustomerResource {
         return Response.noContent().build();
     }
 
-    /** Sub-resource: a metric computed from the customer's visits (System Software Engineer extra). */
     @GET
     @Path("/{id}/no-sale-streak")
     public NoSaleStreakResponse getNoSaleStreak(@PathParam("id") String id) {

@@ -1,6 +1,17 @@
 package com.sellers.customers.domain;
 
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.SortedSet;
+import java.util.TreeSet;
+
 import com.sellers.customers.domain.exception.InvalidCustomerDataException;
+
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
@@ -15,20 +26,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import java.time.Instant;
-import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import java.util.SortedSet;
-import java.util.TreeSet;
 
-/**
- * Aggregate root. There are no setters: state only changes through the
- * business methods, which always validate first (encapsulation).
- */
 @Entity
 @Table(name = "customer")
 public class Customer {
@@ -58,28 +56,25 @@ public class Customer {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    /** 1:N relationship of the ER diagram. Lazy and never exposed in JSON. */
+    /* Lazy and never exposed in JSON. */
     @OneToMany(mappedBy = "customer", fetch = FetchType.LAZY)
     private List<Visit> visits = new ArrayList<>();
 
-    /** Required by JPA only. */
-    protected Customer() {
+    protected Customer() {// Required by JPA only.
     }
 
     public static Customer create(String name, PhoneNumber phone, Set<VisitDay> visitDays) {
         Customer customer = new Customer();
         customer.applyDetails(name, phone, visitDays);
         customer.status = CustomerStatus.ACTIVE;
-        customer.createdAt = Instant.now().truncatedTo(ChronoUnit.MICROS); // DATETIME(6)
+        customer.createdAt = Instant.now().truncatedTo(ChronoUnit.MICROS); 
         return customer;
     }
 
-    /** PUT semantics: the three fields are replaced together, with the same rules as create. */
     public void replaceDetails(String name, PhoneNumber phone, Set<VisitDay> visitDays) {
         applyDetails(name, phone, visitDays);
     }
 
-    /** Soft delete: the customer is kept because its visits must keep their history. */
     public void deactivate() {
         status = CustomerStatus.INACTIVE;
     }
@@ -120,7 +115,6 @@ public class Customer {
         return phone;
     }
 
-    /** Read-only copy sorted MON to SAT (enum order). */
     public SortedSet<VisitDay> getVisitDays() {
         return Collections.unmodifiableSortedSet(new TreeSet<>(visitDays));
     }
