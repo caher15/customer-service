@@ -7,8 +7,6 @@ info:
     REST API for the **Customer Management** subdomain of Sellers System, a route-sales
     platform where sellers visit stores (customers) and record each visit.
 
-
-
     **System Software Engineer extra:** GET /customers/{id}/no-sale-streak check docs/no-sale-streak-problem.md for more info
 
 servers:

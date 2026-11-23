@@ -40,6 +40,7 @@ com.sellers.customers
 ```
 
 Dependencies point inward: `api → application → domain ← infrastructure`.
+Walkthrough of every folder and the important code: [`docs/CODE-GUIDE.md`](docs/CODE-GUIDE.md).
 
 | OOP pillar | Where to look |
 |---|---|
